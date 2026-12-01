@@ -31,7 +31,7 @@ The EditorConfig settings prefixed with `ij_*` dedicated mainly to the JetBrains
 
 ## Requirements
 
-- Node.js >= 26.13.1
+- Node.js >= 26.14.0
 - npm >= 12.2.3
 
 ## Installation

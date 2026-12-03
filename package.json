@@ -14,7 +14,7 @@
         "@html-eslint/eslint-plugin": "^0.69.0",
         "eslint": "^10.16.0",
         "globals": "^17.15.0",
-        "prettier": "^3.10.1",
+        "prettier": "^3.10.2",
         "typescript-eslint": "^8.74.0"
     },
     "description": "A set of ESLint, EditorConfig, and Prettier configurations for various programming languages and formats.",

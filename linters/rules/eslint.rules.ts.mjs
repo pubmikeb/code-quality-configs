@@ -1,4 +1,7 @@
+import {rules as rulesJS} from "./eslint.rules.js.mjs";
+
 export const rules = {
+    ...rulesJS,
     "ts/adjacent-overload-signatures": "error",
     "ts/array-type": "error",
     "ts/await-thenable": "error",

@@ -3,10 +3,10 @@ import {
     globalIgnores,
 } from "eslint/config";
 import css from "@eslint/css";
-import globals from "globals";
 import html from "@html-eslint/eslint-plugin";
 import json from "@eslint/json";
 import markdown from "@eslint/markdown";
+import path from "path";
 import {rules as rulesCSS} from "./rules/eslint.rules.css.mjs";
 import {rules as rulesHTML} from "./rules/eslint.rules.html.mjs";
 import {rules as rulesJS} from "./rules/eslint.rules.js.mjs";
@@ -37,8 +37,10 @@ const linterConfig = (files,
 });
 
 export default defineConfig([globalIgnores(["build/**",
+                                            "coverage/**",
                                             "dist/**",
                                             "package-*.json",
+                                            "*.d.ts",
                                             "*.min.*"]),
                              linterConfig(["**/*.css"],
                                           "css/css",
@@ -53,12 +55,7 @@ export default defineConfig([globalIgnores(["build/**",
                              linterConfig(["**/*.{js,jsx,mjs}"],
                                           null,
                                           {
-                                              globals: {
-                                                  ...globals.browser,
-                                                  ...globals.bunBuiltin,
-                                                  ...globals.denoBuiltin,
-                                                  ...globals.nodeBuiltin,
-                                              },
+                                              parserOptions: {ecmaFeatures: {jsx: true}},
                                           },
                                           null,
                                           rulesJS),
@@ -103,8 +100,12 @@ export default defineConfig([globalIgnores(["build/**",
                                               parser: ts.parser,
                                               parserOptions: {
                                                   ecmaFeatures: {jsx: true},
-                                                  projectService: true,
+                                                  projectService: {
+                                                      allowDefaultProject: ["*.config.{mts,ts,tsx}"],
+                                                  },
                                                   sourceType: "module",
+                                                  tsconfigRootDir: path.resolve(import.meta.dirname,
+                                                                                ".."),
                                               },
                                           },
                                           {ts: ts.plugin},

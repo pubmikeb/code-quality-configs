@@ -145,11 +145,7 @@ export const rules = {
     "no-regex-spaces": "error",
     "no-restricted-exports": "error",
     "no-restricted-globals": "error",
-    "no-restricted-imports": ["error",
-        {
-            "allowTypeImports": true,
-            "name": "node:assert",
-        }],
+    "no-restricted-imports": "error",
     "no-restricted-properties": "error",
     "no-restricted-syntax": "error",
     "no-return-assign": "error",

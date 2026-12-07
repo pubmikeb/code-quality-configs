@@ -1,4 +1,5 @@
 /* eslint-disable no-magic-numbers */
+/** @type {import("prettier").Config} */
 const config = {
     bracketSameLine: true,
     bracketSpacing: false,

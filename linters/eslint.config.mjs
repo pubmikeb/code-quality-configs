@@ -3,6 +3,7 @@ import {
     globalIgnores,
 } from "eslint/config";
 import css from "@eslint/css";
+import globals from "globals";
 import html from "@html-eslint/eslint-plugin";
 import json from "@eslint/json";
 import markdown from "@eslint/markdown";
@@ -17,11 +18,6 @@ import {rules as rulesTS} from "./rules/eslint.rules.ts.mjs";
 import shell from "@eslint/shell";
 import ts from "typescript-eslint";
 
-const linterOptions = {
-    reportUnusedDisableDirectives: "error",
-    reportUnusedInlineConfigs: "error",
-};
-
 const linterConfig = (files,
                       language,
                       languageOptions,
@@ -30,13 +26,19 @@ const linterConfig = (files,
     files,
     ...(language && {language}),
     ...(languageOptions && {languageOptions}),
-    linterOptions,
     name: `Linter: ${language || "js/ts"}`,
     ...(plugins && {plugins}),
     rules,
 });
 
-export default defineConfig([globalIgnores(["build/**",
+export default defineConfig([{
+                                linterOptions: {
+                                    reportUnusedDisableDirectives: "error",
+                                    reportUnusedInlineConfigs: "error",
+                                },
+                                name: "Linter options",
+                             },
+                             globalIgnores(["build/**",
                                             "coverage/**",
                                             "dist/**",
                                             "package-*.json",
@@ -47,7 +49,7 @@ export default defineConfig([globalIgnores(["build/**",
                                           null,
                                           {css},
                                           rulesCSS),
-                             linterConfig(["**/*.{hbs,html}"],
+                             linterConfig(["**/*.html"],
                                           "html/html",
                                           null,
                                           {html},
@@ -55,6 +57,10 @@ export default defineConfig([globalIgnores(["build/**",
                              linterConfig(["**/*.{js,jsx,mjs}"],
                                           null,
                                           {
+                                              globals: {
+                                                  ...globals.browser,
+                                                  ...globals.nodeBuiltin,
+                                              },
                                               parserOptions: {ecmaFeatures: {jsx: true}},
                                           },
                                           null,

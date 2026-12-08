@@ -13,8 +13,6 @@ This project provides pre-configured ESLint rules for the following file types:
 - JSON / JSON5 / JSONC
 - Markdown
 
-And some others.
-
 ## Requirements
 
 - Node.js >= 26.14.0
@@ -80,25 +78,27 @@ npm run typecheck
 
 ```shell
 code-quality-configs/
-├── linters/
-│   ├── eslint.config.mjs          # ESLint configuration
-│   └── rules/
-│       ├── eslint.rules.css.mjs   # CSS-specific rules
-│       ├── eslint.rules.html.mjs  # HTML-specific rules
-│       ├── eslint.rules.js.mjs    # JavaScript-specific rules
-│       ├── eslint.rules.json.mjs  # JSON-specific rules
-│       ├── eslint.rules.md.mjs    # Markdown-specific rules
-│       └── eslint.rules.ts.mjs    # TypeScript-specific rules
-├── .editorconfig                  # EditorConfig configuration
-├── .prettierignore                # Prettier ignore files
-├── package.json                   # Package manifest
-└── prettier.config.mjs            # Prettier configuration
+│── rules/
+│    ├── eslint.rules.css.mjs   # CSS rules
+│    ├── eslint.rules.html.mjs  # HTML rules
+│    ├── eslint.rules.js.mjs    # JavaScript rules
+│    ├── eslint.rules.json.mjs  # JSON / JSON5 / JSONC rules
+│    ├── eslint.rules.md.mjs    # Markdown rules
+│    ├── eslint.rules.sh.mjs    # Shell rules
+│    └── eslint.rules.ts.mjs    # TypeScript rules
+├── .editorconfig               # EditorConfig configuration
+├── .prettierignore             # Prettier ignore files
+├── eslint.config.mjs           # ESLint configuration
+├── LICENSE                     # License
+├── package.json                # Package manifest
+├── prettier.config.mjs         # Prettier configuration
+└── README.md                   # Project description
 ```
 
 ## Dependencies
 
 | Package                                                                     | Description                   |
-| --------------------------------------------------------------------------- | ----------------------------- |
+|-----------------------------------------------------------------------------|-------------------------------|
 | [@eslint/css](https://github.com/eslint/css)                                | CSS linting                   |
 | [@eslint/json](https://github.com/eslint/json)                              | JSON linting                  |
 | [@eslint/markdown](https://github.com/eslint/markdown)                      | Markdown linting              |
@@ -113,9 +113,9 @@ code-quality-configs/
 
 To use these configurations in another project:
 
-1. Copy the `linters` folder, `.editorconfig`, `.prettierignore`, and `prettier.config.mjs` to the root directory of the target project.
-2. Add and install the required dependencies.
-3. Configure the IDE if required.
+1. Make sure required dependencies are installed.
+2. Copy the `rules` folder, `.editorconfig`, `.prettierignore`, `eslint.config.mjs`, and `prettier.config.mjs` to the root directory of the target project.
+3. Copy required npm-scripts to the target project's `package.json`.
 
 ## License
 

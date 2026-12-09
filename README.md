@@ -79,20 +79,20 @@ npm run typecheck
 ```shell
 code-quality-configs/
 │── rules/
-│    ├── eslint.rules.css.mjs   # CSS rules
-│    ├── eslint.rules.html.mjs  # HTML rules
-│    ├── eslint.rules.js.mjs    # JavaScript rules
-│    ├── eslint.rules.json.mjs  # JSON / JSON5 / JSONC rules
-│    ├── eslint.rules.md.mjs    # Markdown rules
-│    ├── eslint.rules.sh.mjs    # Shell rules
-│    └── eslint.rules.ts.mjs    # TypeScript rules
+│   ├── eslint.rules.css.mjs   # CSS rules
+│   ├── eslint.rules.html.mjs  # HTML rules
+│   ├── eslint.rules.js.mjs    # JavaScript rules
+│   ├── eslint.rules.json.mjs  # JSON / JSON5 / JSONC rules
+│   ├── eslint.rules.md.mjs    # Markdown rules
+│   ├── eslint.rules.sh.mjs    # Shell rules
+│   └── eslint.rules.ts.mjs    # TypeScript rules
 ├── .editorconfig               # EditorConfig configuration
 ├── .prettierignore             # Prettier ignore files
 ├── eslint.config.mjs           # ESLint configuration
 ├── LICENSE                     # License
 ├── package.json                # Package manifest
 ├── prettier.config.mjs         # Prettier configuration
-└── README.md                   # Project description
+└── README.md                   # Project description and documentation
 ```
 
 ## Dependencies

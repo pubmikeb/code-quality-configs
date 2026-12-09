@@ -86,13 +86,13 @@ code-quality-configs/
 │   ├── eslint.rules.md.mjs    # Markdown rules
 │   ├── eslint.rules.sh.mjs    # Shell rules
 │   └── eslint.rules.ts.mjs    # TypeScript rules
-├── .editorconfig               # EditorConfig configuration
-├── .prettierignore             # Prettier ignore files
-├── eslint.config.mjs           # ESLint configuration
-├── LICENSE                     # License
-├── package.json                # Package manifest
-├── prettier.config.mjs         # Prettier configuration
-└── README.md                   # Project description and documentation
+├── .editorconfig              # EditorConfig configuration
+├── .prettierignore            # Prettier ignore files
+├── eslint.config.mjs          # ESLint configuration
+├── LICENSE                    # License
+├── package.json               # Package manifest
+├── prettier.config.mjs        # Prettier configuration
+└── README.md                  # Project description and documentation
 ```
 
 ## Dependencies

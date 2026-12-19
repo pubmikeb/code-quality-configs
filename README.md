@@ -15,7 +15,7 @@ This project provides pre-configured ESLint rules for the following file types:
 
 ## Requirements
 
-- Node.js >= 26.15.0
+- Node.js >= 26.15.1
 - npm >= 12.2.3
 
 ## Installation

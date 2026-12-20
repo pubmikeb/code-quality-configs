@@ -10,7 +10,7 @@
     "devDependencies": {
         "@eslint/css": "^2.0.1",
         "@eslint/json": "^2.1.2",
-        "@eslint/markdown": "^9.0.0",
+        "@eslint/markdown": "^9.1.0",
         "@eslint/shell": "^0.2.0",
         "@html-eslint/eslint-plugin": "^0.70.0",
         "eslint": "^10.17.0",
